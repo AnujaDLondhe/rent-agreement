@@ -1,0 +1,2667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rent Agreement Manager CRM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --light: #f5f7fa;
+            --dark: #34495e;
+            --gray: #7f8c8d;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .app-header {
+            text-align: center;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        
+        .app-header h1 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .app-header p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        
+        header {
+            background: var(--secondary);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .app-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .app-title i {
+            font-size: 24px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-role {
+            background: var(--primary);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .main-content {
+            display: flex;
+            min-height: 600px;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background: var(--dark);
+            color: white;
+            padding: 20px 0;
+        }
+        
+        .nav-item {
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+            border-left: 4px solid transparent;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background: var(--secondary);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .content-area {
+            flex: 1;
+            padding: 25px;
+            background: var(--light);
+            overflow-y: auto;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-title {
+            font-size: 16px;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+        
+        .card-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        
+        .card-icon {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .file-list, .user-list, .property-list, .society-list {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .file-item, .user-item, .property-item, .society-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .file-info, .user-info-item, .property-info, .society-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .file-icon {
+            font-size: 24px;
+            color: var(--danger);
+        }
+        
+        .file-details, .user-details, .property-details, .society-details {
+            flex: 1;
+        }
+        
+        .file-name, .user-name, .property-name, .society-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .file-meta, .user-meta, .property-meta, .society-meta {
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        .file-actions, .user-actions, .property-actions, .society-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: var(--light);
+            color: var(--dark);
+            border: 1px solid #ddd;
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .admin-only, .chairman-only, .agent-only, .owner-only {
+            display: none;
+        }
+        
+        .role-admin .admin-only {
+            display: block;
+        }
+        
+        .role-chairman .chairman-only {
+            display: block;
+        }
+        
+        .role-agent .agent-only {
+            display: block;
+        }
+        
+        .role-owner .owner-only {
+            display: block;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.3s;
+        }
+        
+        .notification.success {
+            background: var(--success);
+        }
+        
+        .notification.error {
+            background: var(--danger);
+        }
+        
+        .notification.info {
+            background: var(--primary);
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .upload-area {
+            border: 2px dashed var(--primary);
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(52, 152, 219, 0.05);
+        }
+        
+        .upload-area:hover {
+            background: rgba(52, 152, 219, 0.1);
+        }
+        
+        .upload-icon {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .auth-container {
+            max-width: 450px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--gray);
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .form-footer {
+            margin-top: 25px;
+            text-align: center;
+        }
+        
+        .role-badges {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .role-badge {
+            padding: 8px 15px;
+            background: var(--light);
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .role-badge.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .close-modal {
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray);
+        }
+        
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-active {
+            background: #e8f6ef;
+            color: var(--success);
+        }
+        
+        .status-pending {
+            background: #fef9e7;
+            color: var(--warning);
+        }
+        
+        .status-expired {
+            background: #fbeeee;
+            color: var(--danger);
+        }
+        
+        .agreement-details {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .detail-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .detail-item {
+            margin-bottom: 10px;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            color: var(--gray);
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                order: 2;
+            }
+            
+            .content-area {
+                order: 1;
+            }
+            
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .file-item, .user-item, .property-item, .society-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .file-actions, .user-actions, .property-actions, .society-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+            
+            .detail-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        .flyer-banner {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.flyer-banner img {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+
+    </style>
+</head>
+<body>
+    <div class="app-header">
+        <h1>Rent Agreement <span style="color: var(--primary);">Manager CRM</span></h1>
+        <p>Digital platform for rent agreement management, storage, and role-based access</p>
+    </div>
+    
+
+
+    <div class="container hidden" id="mainApp">
+        <header>
+            <div class="app-title">
+                <i class="fas fa-file-contract"></i>
+                <h2>Rent Agreement Manager</h2>
+            </div>
+            <div class="user-info">
+                <span class="user-role" id="currentRole">Admin</span>
+                <span id="userName">John Doe</span>
+                <button class="btn btn-secondary" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+            
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <!-- Admin Navigation -->
+                <div class="nav-item active admin-only" data-section="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item admin-only" data-section="agreements">
+                    <i class="fas fa-file-contract"></i>
+                    <span>All Agreements</span>
+                </div>
+                <div class="nav-item admin-only" data-section="upload">
+                    <i class="fas fa-upload"></i>
+                    <span>Upload Agreement</span>
+                </div>
+                <div class="nav-item admin-only" data-section="users">
+                    <i class="fas fa-users"></i>
+                    <span>User Management</span>
+                </div>
+                <div class="nav-item admin-only" data-section="societies">
+                    <i class="fas fa-building"></i>
+                    <span>Society Management</span>
+                </div>
+                
+                <!-- Chairman Navigation -->
+                <div class="nav-item active chairman-only" data-section="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Society Dashboard</span>
+                </div>
+                <div class="nav-item chairman-only" data-section="agreements">
+                    <i class="fas fa-file-contract"></i>
+                    <span>Society Agreements</span>
+                </div>
+                <div class="nav-item chairman-only" data-section="upload">
+                    <i class="fas fa-upload"></i>
+                    <span>Upload Agreement</span>
+                </div>
+                
+                <!-- Agent Navigation -->
+                <div class="nav-item active agent-only" data-section="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>My Dashboard</span>
+                </div>
+                <div class="nav-item agent-only" data-section="agreements">
+                    <i class="fas fa-file-contract"></i>
+                    <span>My Agreements</span>
+                </div>
+                <div class="nav-item agent-only" data-section="upload">
+                    <i class="fas fa-upload"></i>
+                    <span>Upload Agreement</span>
+                </div>
+                <div class="nav-item agent-only" data-section="properties">
+                    <i class="fas fa-building"></i>
+                    <span>My Properties</span>
+                </div>
+                
+                <!-- Owner/Tenant Navigation -->
+                <div class="nav-item active owner-only" data-section="agreements">
+                    <i class="fas fa-file-contract"></i>
+                    <span>My Agreements</span>
+                </div>
+                
+                <!-- Common Navigation -->
+                <div class="nav-item" data-section="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span>Notifications</span>
+                </div>
+                <div class="nav-item" data-section="help">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Help & Support</span>
+                </div>
+            </div>
+            
+
+
+            <div class="content-area">
+                <div class="content-area">
+
+    <!-- Flyer Section -->
+    <div class="flyer-banner">
+        <img src="rent agreement banner.png" alt="Flyer Banner">
+    </div>
+                <!-- Admin Dashboard -->
+                <div class="content-section admin-only" id="dashboardSection">
+                    <h3 class="section-title">Admin Dashboard</h3>
+                    
+                    <div class="dashboard-cards">
+                        <div class="card">
+                            <div class="card-icon">
+                                <i class="fas fa-file-contract"></i>
+                            </div>
+                            <div class="card-title">Total Agreements</div>
+                            <div class="card-value" id="adminTotalAgreements">0</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="card-title">Active Societies</div>
+                            <div class="card-value" id="adminTotalSocieties">0</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">
+                                <i class="fas fa-user-clock"></i>
+                            </div>
+                            <div class="card-title">Pending Approvals</div>
+                            <div class="card-value" id="adminPendingUsers">0</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="card-title">Storage Used</div>
+                            <div class="card-value">3.2 GB</div>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title">Recent Agreements</h3>
+                    <div class="file-list" id="adminRecentAgreements">
+                        <!-- Agreements will be dynamically added here -->
+                    </div>
+                </div>
+
+                <!-- Chairman Dashboard -->
+                <div class="content-section chairman-only hidden" id="dashboardSectionChairman">
+                    <h3 class="section-title" id="chairmanSocietyTitle">Society Dashboard</h3>
+                    
+                    <div class="dashboard-cards">
+                        <div class="card">
+                            <div class="card-icon">
+                                <i class="fas fa-file-contract"></i>
+                            </div>
+                            <div class="card-title">Society Agreements</div>
+                            <div class="card-value" id="chairmanTotalAgreements">0</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div class="card-title">Active Agreements</div>
+                            <div class="card-value" id="chairmanActiveAgreements">0</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">
+                                <i class="fas fa-user-clock"></i>
+                            </div>
+                            <div class="card-title">Pending Renewals</div>
+                            <div class="card-value" id="chairmanPendingRenewals">0</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="card-title">Assigned Agents</div>
+                            <div class="card-value" id="chairmanTotalAgents">0</div>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title">Recent Society Agreements</h3>
+                    <div class="file-list" id="chairmanRecentAgreements">
+                        <!-- Agreements will be dynamically added here -->
+                    </div>
+                </div>
+
+                <!-- Agent Dashboard -->
+                <div class="content-section agent-only hidden" id="dashboardSectionAgent">
+                    <h3 class="section-title" id="agentNameTitle">Agent Dashboard</h3>
+                    
+                    <div class="dashboard-cards">
+                        <div class="card">
+                            <div class="card-icon">
+                                <i class="fas fa-file-contract"></i>
+                            </div>
+                            <div class="card-title">My Agreements</div>
+                            <div class="card-value" id="agentTotalAgreements">0</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="card-title">Assigned Properties</div>
+                            <div class="card-value" id="agentTotalProperties">0</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">
+                                <i class="fas fa-user-clock"></i>
+                            </div>
+                            <div class="card-title">Pending Agreements</div>
+                            <div class="card-value" id="agentPendingAgreements">0</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="card-title">Renewals This Month</div>
+                            <div class="card-value" id="agentRenewalsThisMonth">0</div>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title">My Recent Agreements</h3>
+                    <div class="file-list" id="agentRecentAgreements">
+                        <!-- Agreements will be dynamically added here -->
+                    </div>
+                </div>
+
+                <!-- Owner/Tenant View -->
+                <div class="content-section owner-only hidden" id="agreementsSectionOwner">
+                    <h3 class="section-title">My Rent Agreements</h3>
+                    
+                    <div class="file-list" id="ownerAgreementsList">
+                        <!-- Agreements will be dynamically added here -->
+                    </div>
+                    
+                    <div class="empty-state hidden" id="ownerEmptyState">
+                        <i class="fas fa-info-circle"></i>
+                        <h3>No Agreements Found</h3>
+                        <p>You don't have any rent agreements yet.</p>
+                        <p>Contact your agent if you need to upload an agreement.</p>
+                    </div>
+                </div>
+
+                <!-- All Agreements Section -->
+                <div class="content-section hidden" id="agreementsSection">
+                    <h3 class="section-title" id="agreementsTitle">All Agreements</h3>
+                    
+                    <div class="filters" style="margin-bottom: 20px; display: flex; gap: 15px;">
+                        <select id="filterSociety" style="flex: 1;">
+                            <option value="">All Societies</option>
+                        </select>
+                        <select id="filterStatus" style="flex: 1;">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="expired">Expired</option>
+                            <option value="pending">Pending</option>
+                        </select>
+                        <input type="text" id="searchAgreements" placeholder="Search agreements..." style="flex: 2;">
+                    </div>
+                    
+                    <div class="file-list" id="agreementsList">
+                        <!-- Agreements will be dynamically added here -->
+                    </div>
+                </div>
+
+                <!-- Upload Section -->
+                <div class="content-section hidden" id="uploadSection">
+                    <h3 class="section-title">Upload New Agreement</h3>
+                    
+                    <div class="upload-area" id="dropZone">
+                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                        <h3>Drag & Drop Files Here</h3>
+                        <p>Supported formats: PDF, DOC, DOCX (Max size: 10MB)</p>
+                        <button class="btn btn-primary" id="browseBtn" style="width: auto; margin-top: 15px;">
+                            <i class="fas fa-folder-open"></i> Browse Files
+                        </button>
+                        <input type="file" id="fileInput" style="display: none;" accept=".pdf,.doc,.docx">
+                    </div>
+                    
+                    <div id="selectedFile" style="display: none; background: white; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                        <h4>Selected File:</h4>
+                        <p id="fileName"></p>
+                        <button class="btn btn-danger" id="removeFileBtn" style="margin-top: 10px;">
+                            <i class="fas fa-times"></i> Remove File
+                        </button>
+                    </div>
+                    
+                    <div style="background: white; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                        <h4 style="margin-bottom: 15px;">Agreement Details</h4>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group">
+                                <label>Society *</label>
+                                <select id="societySelect" required>
+                                    <option value="">Select Society</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Building/Unit *</label>
+                                <input type="text" id="unitInput" placeholder="Enter building/unit details" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Owner Name *</label>
+                                <input type="text" id="ownerName" placeholder="Enter owner full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Owner Contact</label>
+                                <input type="tel" id="ownerContact" placeholder="Enter owner contact number">
+                            </div>
+                            <div class="form-group">
+                                <label>Tenant Name *</label>
+                                <input type="text" id="tenantName" placeholder="Enter tenant full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Tenant Contact</label>
+                                <input type="tel" id="tenantContact" placeholder="Enter tenant contact number">
+                            </div>
+                            <div class="form-group">
+                                <label>Agreement Start Date *</label>
+                                <input type="date" id="startDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Agreement End Date *</label>
+                                <input type="date" id="endDate" required>
+                            </div>
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label>Monthly Rent (₹)</label>
+                                <input type="number" id="monthlyRent" placeholder="Enter monthly rent amount">
+                            </div>
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label>Security Deposit (₹)</label>
+                                <input type="number" id="securityDeposit" placeholder="Enter security deposit amount">
+                            </div>
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label>Additional Notes</label>
+                                <textarea id="agreementNotes" rows="3" placeholder="Any additional notes about this agreement"></textarea>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-success" id="submitAgreementBtn" style="margin-top: 20px;">
+                            <i class="fas fa-check"></i> Submit Agreement
+                        </button>
+                    </div>
+                </div>
+
+                <!-- User Management Section -->
+                <div class="content-section hidden" id="usersSection">
+                    <h3 class="section-title">User Management</h3>
+                    
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                        <input type="text" id="searchUsers" placeholder="Search users..." style="width: 300px; padding: 10px;">
+                        <button class="btn btn-primary" id="addUserBtn">
+                            <i class="fas fa-plus"></i> Add New User
+                        </button>
+                    </div>
+                    
+                    <div class="user-list" id="userListContainer">
+                        <!-- Users will be dynamically added here -->
+                    </div>
+                </div>
+
+                <!-- Society Management Section -->
+                <div class="content-section hidden" id="societiesSection">
+                    <h3 class="section-title">Society Management</h3>
+                    
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                        <input type="text" id="searchSocieties" placeholder="Search societies..." style="width: 300px; padding: 10px;">
+                        <button class="btn btn-primary" id="addSocietyBtn">
+                            <i class="fas fa-plus"></i> Add New Society
+                        </button>
+                    </div>
+                    
+                    <div class="society-list" id="societyListContainer">
+                        <!-- Societies will be dynamically added here -->
+                    </div>
+                </div>
+
+                <!-- Properties Section -->
+                <div class="content-section hidden" id="propertiesSection">
+                    <h3 class="section-title">My Properties</h3>
+                    
+                    <div class="property-list" id="propertyListContainer">
+                        <!-- Properties will be dynamically added here -->
+                    </div>
+                </div>
+
+                <!-- Notifications Section -->
+                <div class="content-section hidden" id="notificationsSection">
+                    <h3 class="section-title">Notifications</h3>
+                    
+                    <div class="file-list" id="notificationsList">
+                        <!-- Notifications will be dynamically added here -->
+                    </div>
+                </div>
+
+                <!-- Help Section -->
+                <div class="content-section hidden" id="helpSection">
+                    <h3 class="section-title">Help & Support</h3>
+                    
+                    <div class="card">
+                        <h4 style="margin-bottom: 15px;">Getting Started</h4>
+                        <p>Welcome to the Rent Agreement Manager CRM. This system helps you manage rent agreements efficiently.</p>
+                        
+                        <h4 style="margin-top: 20px; margin-bottom: 10px;">Contact Support</h4>
+                        <p>If you need assistance, please contact our support team:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Email: support@rentagreement.com</li>
+                            <li>Phone: +1-800-123-4567</li>
+                            <li>Hours: Mon-Fri, 9AM-6PM</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-container" id="authContainer">
+        <div class="tabs">
+            <div class="tab active" id="loginTab">Login</div>
+            <div class="tab" id="registerTab">Register</div>
+        </div>
+
+        <div id="loginForm">
+            <div class="form-group">
+                <label for="loginMobile">Mobile Number</label>
+                <input type="tel" id="loginMobile" placeholder="Enter your mobile number">
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter password">
+            </div>
+            <button id="loginBtn" class="btn btn-primary" style="width: 100%;">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+            <div class="form-footer">
+                <a href="#" style="color: var(--primary);">Forgot Password?</a>
+            </div>
+        </div>
+
+        <div id="registerForm" class="hidden">
+            <div class="form-group">
+                <label for="regName">Full Name</label>
+                <input type="text" id="regName" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label for="regMobile">Mobile Number</label>
+                <input type="tel" id="regMobile" placeholder="Enter your mobile number">
+            </div>
+            <div class="form-group">
+                <label for="regEmail">Email Address</label>
+                <input type="email" id="regEmail" placeholder="Enter your email address">
+            </div>
+            <div class="form-group">
+                <label>Select Role</label>
+                <div class="role-badges">
+                    <div class="role-badge" data-role="owner">Owner/Tenant</div>
+                    <div class="role-badge" data-role="chairman">Chairman</div>
+                    <div class="role-badge" data-role="agent">Agent</div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="regPassword">Password</label>
+                <input type="password" id="regPassword" placeholder="Create a password">
+            </div>
+            <div class="form-group">
+                <label for="regConfirmPassword">Confirm Password</label>
+                <input type="password" id="regConfirmPassword" placeholder="Confirm your password">
+            </div>
+            <button id="registerBtn" class="btn btn-primary" style="width: 100%;">
+                <i class="fas fa-user-plus"></i> Register
+            </button>
+            <div class="form-footer">
+                <p style="font-size: 14px;">
+                    By registering, you agree to our <a href="#" style="color: var(--primary);">Terms of Service</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div class="modal" id="addUserModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New User</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" id="newUserName" placeholder="Enter full name" required>
+            </div>
+            <div class="form-group">
+                <label>Mobile Number *</label>
+                <input type="tel" id="newUserMobile" placeholder="Enter mobile number" required>
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="newUserEmail" placeholder="Enter email address">
+            </div>
+            <div class="form-group">
+                <label>Select Role *</label>
+                <select id="newUserRole" required>
+                    <option value="">Select Role</option>
+                    <option value="owner">Owner/Tenant</option>
+                    <option value="chairman">Chairman</option>
+                    <option value="agent">Agent</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Society (if applicable)</label>
+                <select id="newUserSociety">
+                    <option value="">Select Society</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Password *</label>
+                <input type="password" id="newUserPassword" placeholder="Set password" required>
+            </div>
+            <button class="btn btn-success" id="saveUserBtn" style="width: 100%;">
+                <i class="fas fa-save"></i> Save User
+            </button>
+        </div>
+    </div>
+
+    <!-- Add Society Modal -->
+    <div class="modal" id="addSocietyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Society</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="form-group">
+                <label>Society Name *</label>
+                <input type="text" id="newSocietyName" placeholder="Enter society name" required>
+            </div>
+            <div class="form-group">
+                <label>Address *</label>
+                <textarea id="newSocietyAddress" placeholder="Enter society address" required rows="3"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Total Units</label>
+                <input type="number" id="newSocietyUnits" placeholder="Enter total units">
+            </div>
+            <div class="form-group">
+                <label>Assign Chairman</label>
+                <select id="newSocietyChairman">
+                    <option value="">Select Chairman</option>
+                </select>
+            </div>
+            <button class="btn btn-success" id="saveSocietyBtn" style="width: 100%;">
+                <i class="fas fa-save"></i> Save Society
+            </button>
+        </div>
+    </div>
+
+    <!-- Agreement Details Modal -->
+    <div class="modal" id="agreementDetailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Agreement Details</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="agreement-details" id="agreementDetailsContent">
+                <!-- Agreement details will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span>Login successful! Redirecting to dashboard...</span>
+    </div>
+
+    <script>
+        // Data Models with localStorage persistence
+        const DataModel = {
+            users: [],
+            agreements: [],
+            societies: [],
+            properties: [],
+            notifications: [],
+
+            init() {
+                // Load data from localStorage or initialize with defaults
+                this.users = JSON.parse(localStorage.getItem('users')) || this.getDefaultUsers();
+                this.agreements = JSON.parse(localStorage.getItem('agreements')) || this.getDefaultAgreements();
+                this.societies = JSON.parse(localStorage.getItem('societies')) || this.getDefaultSocieties();
+                this.properties = JSON.parse(localStorage.getItem('properties')) || this.getDefaultProperties();
+                this.notifications = JSON.parse(localStorage.getItem('notifications')) || this.getDefaultNotifications();
+                
+                this.saveAll();
+            },
+
+            saveAll() {
+                localStorage.setItem('users', JSON.stringify(this.users));
+                localStorage.setItem('agreements', JSON.stringify(this.agreements));
+                localStorage.setItem('societies', JSON.stringify(this.societies));
+                localStorage.setItem('properties', JSON.stringify(this.properties));
+                localStorage.setItem('notifications', JSON.stringify(this.notifications));
+            },
+
+            getDefaultUsers() {
+                return [
+                    { id: 1, name: "Admin User", mobile: "1234567890", email: "admin@rentagreement.com", password: "admin123", role: "admin", society: "", status: "active", createdAt: new Date().toISOString() },
+                    { id: 2, name: "John Chairman", mobile: "9876543210", email: "john@sunrise.com", password: "user123", role: "chairman", society: "Sunrise Apartments", status: "active", createdAt: new Date().toISOString() },
+                    { id: 3, name: "Robert Agent", mobile: "5551234567", email: "robert@agent.com", password: "user123", role: "agent", society: "Sunrise Apartments", status: "active", createdAt: new Date().toISOString() },
+                    { id: 4, name: "Sarah Owner", mobile: "5557654321", email: "sarah@owner.com", password: "user123", role: "owner", society: "Sunrise Apartments", status: "active", createdAt: new Date().toISOString() },
+                    { id: 5, name: "Michael Chairman", mobile: "5551112222", email: "michael@greenvalley.com", password: "user123", role: "chairman", society: "Green Valley Society", status: "active", createdAt: new Date().toISOString() },
+                    { id: 6, name: "Lisa Agent", mobile: "5553334444", email: "lisa@agent.com", password: "user123", role: "agent", society: "Green Valley Society", status: "active", createdAt: new Date().toISOString() },
+                    { id: 7, name: "David Tenant", mobile: "5555556666", email: "david@tenant.com", password: "user123", role: "owner", society: "Ocean View Residency", status: "active", createdAt: new Date().toISOString() },
+                    { id: 8, name: "Emma Owner", mobile: "5557778888", email: "emma@owner.com", password: "user123", role: "owner", society: "Sunrise Apartments", status: "active", createdAt: new Date().toISOString() }
+                ];
+            },
+
+            getDefaultSocieties() {
+                return [
+                    { id: 1, name: "Sunrise Apartments", address: "123 Main Street, City Center", totalUnits: 150, chairmanId: 2, createdAt: new Date().toISOString() },
+                    { id: 2, name: "Green Valley Society", address: "456 Park Avenue, Green Valley", totalUnits: 80, chairmanId: 5, createdAt: new Date().toISOString() },
+                    { id: 3, name: "Ocean View Residency", address: "789 Beach Road, Coastal Area", totalUnits: 200, chairmanId: null, createdAt: new Date().toISOString() }
+                ];
+            },
+
+            getDefaultProperties() {
+                return [
+                    { id: 1, societyId: 1, unit: "Tower A, Unit 1001", ownerId: 4, agentId: 3, status: "occupied" },
+                    { id: 2, societyId: 1, unit: "Tower A, Unit 1002", ownerId: 8, agentId: 3, status: "occupied" },
+                    { id: 3, societyId: 2, unit: "Villa 42", ownerId: 7, agentId: 6, status: "occupied" },
+                    { id: 4, societyId: 2, unit: "Villa 43", ownerId: null, agentId: 6, status: "vacant" },
+                    { id: 5, societyId: 3, unit: "Block B, Unit 501", ownerId: null, agentId: null, status: "vacant" }
+                ];
+            },
+
+            getDefaultAgreements() {
+                const today = new Date();
+                const nextYear = new Date(today.getFullYear() + 1, today.getMonth(), today.getDate());
+                const lastYear = new Date(today.getFullYear() - 1, today.getMonth(), today.getDate());
+                
+                return [
+                    { 
+                        id: 1, 
+                        propertyId: 1, 
+                        societyId: 1,
+                        ownerName: "Sarah Owner", 
+                        ownerContact: "5557654321",
+                        tenantName: "John Smith", 
+                        tenantContact: "5551110000",
+                        startDate: "2023-10-15", 
+                        endDate: "2024-10-15", 
+                        monthlyRent: 25000, 
+                        securityDeposit: 100000,
+                        uploadedBy: 3, 
+                        fileName: "sunrise_towerA_1001.pdf",
+                        fileSize: "2.4 MB",
+                        status: "active",
+                        notes: "First floor apartment with balcony",
+                        createdAt: new Date().toISOString()
+                    },
+                    { 
+                        id: 2, 
+                        propertyId: 3, 
+                        societyId: 2,
+                        ownerName: "David Tenant", 
+                        ownerContact: "5555556666",
+                        tenantName: "Maria Garcia", 
+                        tenantContact: "5552223333",
+                        startDate: "2023-08-20", 
+                        endDate: "2024-08-20", 
+                        monthlyRent: 35000, 
+                        securityDeposit: 140000,
+                        uploadedBy: 6, 
+                        fileName: "greenvalley_villa42.pdf",
+                        fileSize: "1.8 MB",
+                        status: "active",
+                        notes: "Independent villa with garden",
+                        createdAt: new Date().toISOString()
+                    },
+                    { 
+                        id: 3, 
+                        propertyId: 2, 
+                        societyId: 1,
+                        ownerName: "Emma Owner", 
+                        ownerContact: "5557778888",
+                        tenantName: "Robert Johnson", 
+                        tenantContact: "5554445555",
+                        startDate: "2022-11-01", 
+                        endDate: "2023-11-01", 
+                        monthlyRent: 28000, 
+                        securityDeposit: 112000,
+                        uploadedBy: 3, 
+                        fileName: "sunrise_towerA_1002.pdf",
+                        fileSize: "2.1 MB",
+                        status: "expired",
+                        notes: "Renewal pending",
+                        createdAt: new Date().toISOString()
+                    }
+                ];
+            },
+
+            getDefaultNotifications() {
+                return [
+                    { id: 1, title: "New Agreement Uploaded", message: "A new agreement has been uploaded for Tower A, Unit 1001", type: "info", timestamp: new Date().toISOString(), read: false },
+                    { id: 2, title: "Agreement Expiry Reminder", message: "Agreement for Villa 42 will expire in 30 days", type: "warning", timestamp: new Date().toISOString(), read: false },
+                    { id: 3, title: "User Registration", message: "New user registration requires approval", type: "info", timestamp: new Date().toISOString(), read: true }
+                ];
+            },
+
+            // User methods
+            addUser(userData) {
+                const newUser = {
+                    id: this.users.length > 0 ? Math.max(...this.users.map(u => u.id)) + 1 : 1,
+                    ...userData,
+                    createdAt: new Date().toISOString(),
+                    status: userData.role === 'owner' ? 'active' : 'pending'
+                };
+                this.users.push(newUser);
+                this.saveAll();
+                return newUser;
+            },
+
+            getUserById(id) {
+                return this.users.find(user => user.id === id);
+            },
+
+            getUsersByRole(role) {
+                return this.users.filter(user => user.role === role && user.status === 'active');
+            },
+
+            updateUser(id, updates) {
+                const userIndex = this.users.findIndex(user => user.id === id);
+                if (userIndex !== -1) {
+                    this.users[userIndex] = { ...this.users[userIndex], ...updates };
+                    this.saveAll();
+                    return this.users[userIndex];
+                }
+                return null;
+            },
+
+            // Agreement methods
+            addAgreement(agreementData) {
+                const newAgreement = {
+                    id: this.agreements.length > 0 ? Math.max(...this.agreements.map(a => a.id)) + 1 : 1,
+                    ...agreementData,
+                    createdAt: new Date().toISOString(),
+                    status: this.calculateAgreementStatus(agreementData.startDate, agreementData.endDate)
+                };
+                this.agreements.push(newAgreement);
+                this.saveAll();
+                
+                // Add notification
+                this.addNotification({
+                    title: "New Agreement Uploaded",
+                    message: `New agreement for ${agreementData.ownerName} and ${agreementData.tenantName}`,
+                    type: "info"
+                });
+                
+                return newAgreement;
+            },
+
+            calculateAgreementStatus(startDate, endDate) {
+                const today = new Date();
+                const start = new Date(startDate);
+                const end = new Date(endDate);
+                
+                if (today < start) return 'pending';
+                if (today > end) return 'expired';
+                return 'active';
+            },
+
+            getAgreementsByUser(userId, userRole) {
+                const user = this.getUserById(userId);
+                if (!user) return [];
+                
+                switch(userRole) {
+                    case 'admin':
+                        return this.agreements;
+                    case 'chairman':
+                        // Get agreements for chairman's society
+                        const society = this.societies.find(s => s.chairmanId === userId);
+                        if (!society) return [];
+                        return this.agreements.filter(agreement => agreement.societyId === society.id);
+                    case 'agent':
+                        return this.agreements.filter(agreement => agreement.uploadedBy === userId);
+                    case 'owner':
+                        // For demo, check if owner name matches
+                        return this.agreements.filter(agreement => 
+                            agreement.ownerName.toLowerCase().includes(user.name.toLowerCase()) ||
+                            agreement.tenantName.toLowerCase().includes(user.name.toLowerCase())
+                        );
+                    default:
+                        return [];
+                }
+            },
+
+            // Society methods
+            addSociety(societyData) {
+                const newSociety = {
+                    id: this.societies.length > 0 ? Math.max(...this.societies.map(s => s.id)) + 1 : 1,
+                    ...societyData,
+                    createdAt: new Date().toISOString()
+                };
+                this.societies.push(newSociety);
+                this.saveAll();
+                return newSociety;
+            },
+
+            getSocietyById(id) {
+                return this.societies.find(society => society.id === id);
+            },
+
+            // Notification methods
+            addNotification(notificationData) {
+                const newNotification = {
+                    id: this.notifications.length > 0 ? Math.max(...this.notifications.map(n => n.id)) + 1 : 1,
+                    ...notificationData,
+                    timestamp: new Date().toISOString(),
+                    read: false
+                };
+                this.notifications.push(newNotification);
+                this.saveAll();
+                return newNotification;
+            },
+
+            markNotificationAsRead(id) {
+                const notification = this.notifications.find(n => n.id === id);
+                if (notification) {
+                    notification.read = true;
+                    this.saveAll();
+                }
+            }
+        };
+
+        // DOM elements
+        const authContainer = document.getElementById('authContainer');
+        const mainApp = document.getElementById('mainApp');
+        const loginTab = document.getElementById('loginTab');
+        const registerTab = document.getElementById('registerTab');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const notification = document.getElementById('notification');
+        const userName = document.getElementById('userName');
+        const currentRole = document.getElementById('currentRole');
+        const navItems = document.querySelectorAll('.nav-item');
+        const contentSections = document.querySelectorAll('.content-section');
+        const roleBadges = document.querySelectorAll('.role-badge');
+        const browseBtn = document.getElementById('browseBtn');
+        const fileInput = document.getElementById('fileInput');
+        const dropZone = document.getElementById('dropZone');
+        const selectedFile = document.getElementById('selectedFile');
+        const fileName = document.getElementById('fileName');
+        const removeFileBtn = document.getElementById('removeFileBtn');
+        const submitAgreementBtn = document.getElementById('submitAgreementBtn');
+        const addUserBtn = document.getElementById('addUserBtn');
+        const addUserModal = document.getElementById('addUserModal');
+        const closeModals = document.querySelectorAll('.close-modal');
+        const saveUserBtn = document.getElementById('saveUserBtn');
+        const userListContainer = document.getElementById('userListContainer');
+        const agreementsTitle = document.getElementById('agreementsTitle');
+        const addSocietyBtn = document.getElementById('addSocietyBtn');
+        const addSocietyModal = document.getElementById('addSocietyModal');
+        const saveSocietyBtn = document.getElementById('saveSocietyBtn');
+        const societyListContainer = document.getElementById('societyListContainer');
+        const agreementDetailsModal = document.getElementById('agreementDetailsModal');
+        const agreementDetailsContent = document.getElementById('agreementDetailsContent');
+
+        // Current user
+        let currentUser = null;
+        let selectedFileData = null;
+
+        // Initialize the application
+        function initApp() {
+            DataModel.init();
+            
+            // Initially hide the main app
+            mainApp.classList.add('hidden');
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Check if user is already logged in
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                handleSuccessfulLogin(currentUser);
+            }
+        }
+
+        // Set up all event listeners
+        function setupEventListeners() {
+            // Auth tabs
+            loginTab.addEventListener('click', () => {
+                loginTab.classList.add('active');
+                registerTab.classList.remove('active');
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+            });
+
+            registerTab.addEventListener('click', () => {
+                registerTab.classList.add('active');
+                loginTab.classList.remove('active');
+                registerForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+            });
+
+            // Role selection for registration
+            roleBadges.forEach(badge => {
+                badge.addEventListener('click', () => {
+                    roleBadges.forEach(b => b.classList.remove('active'));
+                    badge.classList.add('active');
+                });
+            });
+
+            // Navigation
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    // Update active nav item
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    item.classList.add('active');
+                    
+                    // Show corresponding section
+                    const sectionId = item.getAttribute('data-section') + 'Section';
+                    contentSections.forEach(section => section.classList.add('hidden'));
+                    
+                    // Load section data
+                    loadSectionData(sectionId);
+                    
+                    document.getElementById(sectionId).classList.remove('hidden');
+                });
+            });
+
+            // File upload functionality
+            browseBtn.addEventListener('click', () => {
+                fileInput.click();
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleFileSelect(e.target.files[0]);
+                }
+            });
+
+            // Drag and drop functionality
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropZone.style.background = 'rgba(52, 152, 219, 0.2)';
+            });
+
+            dropZone.addEventListener('dragleave', () => {
+                dropZone.style.background = 'rgba(52, 152, 219, 0.05)';
+            });
+
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropZone.style.background = 'rgba(52, 152, 219, 0.05)';
+                
+                if (e.dataTransfer.files.length > 0) {
+                    handleFileSelect(e.dataTransfer.files[0]);
+                }
+            });
+
+            // Remove selected file
+            removeFileBtn.addEventListener('click', () => {
+                selectedFileData = null;
+                fileInput.value = '';
+                selectedFile.style.display = 'none';
+            });
+
+            // Submit agreement
+            submitAgreementBtn.addEventListener('click', handleAgreementSubmit);
+
+            // Add user modal
+            addUserBtn.addEventListener('click', () => {
+                populateSocietySelect('newUserSociety');
+                addUserModal.style.display = 'flex';
+            });
+
+            // Add society modal
+            addSocietyBtn.addEventListener('click', () => {
+                populateChairmanSelect('newSocietyChairman');
+                addSocietyModal.style.display = 'flex';
+            });
+
+            // Close modals
+            closeModals.forEach(closeBtn => {
+                closeBtn.addEventListener('click', () => {
+                    addUserModal.style.display = 'none';
+                    addSocietyModal.style.display = 'none';
+                    agreementDetailsModal.style.display = 'none';
+                });
+            });
+
+            // Save new user
+            saveUserBtn.addEventListener('click', handleSaveUser);
+
+            // Save new society
+            saveSocietyBtn.addEventListener('click', handleSaveSociety);
+
+            // Login functionality
+            loginBtn.addEventListener('click', handleLogin);
+
+            // Register functionality
+            registerBtn.addEventListener('click', handleRegister);
+
+            // Logout functionality
+            logoutBtn.addEventListener('click', handleLogout);
+
+            // Window click to close modals
+            window.addEventListener('click', (e) => {
+                if (e.target === addUserModal) {
+                    addUserModal.style.display = 'none';
+                }
+                if (e.target === addSocietyModal) {
+                    addSocietyModal.style.display = 'none';
+                }
+                if (e.target === agreementDetailsModal) {
+                    agreementDetailsModal.style.display = 'none';
+                }
+            });
+
+            // Search and filter functionality
+            document.getElementById('searchAgreements')?.addEventListener('input', loadAgreementsList);
+            document.getElementById('filterSociety')?.addEventListener('change', loadAgreementsList);
+            document.getElementById('filterStatus')?.addEventListener('change', loadAgreementsList);
+            document.getElementById('searchUsers')?.addEventListener('input', renderUserList);
+            document.getElementById('searchSocieties')?.addEventListener('input', renderSocietyList);
+        }
+
+        // Load data for a specific section
+        function loadSectionData(sectionId) {
+            switch(sectionId) {
+                case 'dashboardSection':
+                    loadAdminDashboard();
+                    break;
+                case 'dashboardSectionChairman':
+                    loadChairmanDashboard();
+                    break;
+                case 'dashboardSectionAgent':
+                    loadAgentDashboard();
+                    break;
+                case 'agreementsSection':
+                    loadAgreementsList();
+                    break;
+                case 'agreementsSectionOwner':
+                    loadOwnerAgreements();
+                    break;
+                case 'uploadSection':
+                    populateSocietySelect('societySelect');
+                    break;
+                case 'usersSection':
+                    renderUserList();
+                    break;
+                case 'societiesSection':
+                    renderSocietyList();
+                    break;
+                case 'propertiesSection':
+                    renderPropertyList();
+                    break;
+                case 'notificationsSection':
+                    renderNotifications();
+                    break;
+            }
+        }
+
+        // Load admin dashboard
+        function loadAdminDashboard() {
+            const totalAgreements = DataModel.agreements.length;
+            const totalSocieties = DataModel.societies.length;
+            const pendingUsers = DataModel.users.filter(user => user.status === 'pending').length;
+            
+            document.getElementById('adminTotalAgreements').textContent = totalAgreements;
+            document.getElementById('adminTotalSocieties').textContent = totalSocieties;
+            document.getElementById('adminPendingUsers').textContent = pendingUsers;
+            
+            // Render recent agreements
+            const recentAgreements = DataModel.agreements
+                .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+                .slice(0, 5);
+            renderAgreementList(recentAgreements, 'adminRecentAgreements');
+        }
+
+        // Load chairman dashboard
+        function loadChairmanDashboard() {
+            const society = DataModel.societies.find(s => s.chairmanId === currentUser.id);
+            if (society) {
+                document.getElementById('chairmanSocietyTitle').textContent = `Society Dashboard - ${society.name}`;
+                
+                const societyAgreements = DataModel.agreements.filter(a => a.societyId === society.id);
+                const activeAgreements = societyAgreements.filter(a => a.status === 'active').length;
+                const pendingRenewals = societyAgreements.filter(a => a.status === 'expired').length;
+                const societyAgents = DataModel.users.filter(u => u.role === 'agent' && u.society === society.name).length;
+                
+                document.getElementById('chairmanTotalAgreements').textContent = societyAgreements.length;
+                document.getElementById('chairmanActiveAgreements').textContent = activeAgreements;
+                document.getElementById('chairmanPendingRenewals').textContent = pendingRenewals;
+                document.getElementById('chairmanTotalAgents').textContent = societyAgents;
+                
+                // Render recent agreements
+                renderAgreementList(societyAgreements.slice(0, 5), 'chairmanRecentAgreements');
+            }
+        }
+
+        // Load agent dashboard
+        function loadAgentDashboard() {
+            document.getElementById('agentNameTitle').textContent = `Agent Dashboard - ${currentUser.name}`;
+            
+            const agentAgreements = DataModel.agreements.filter(a => a.uploadedBy === currentUser.id);
+            const agentProperties = DataModel.properties.filter(p => p.agentId === currentUser.id).length;
+            const pendingAgreements = agentAgreements.filter(a => a.status === 'pending').length;
+            
+            // Calculate renewals this month
+            const currentMonth = new Date().getMonth();
+            const renewalsThisMonth = agentAgreements.filter(a => {
+                const endDate = new Date(a.endDate);
+                return endDate.getMonth() === currentMonth && a.status === 'active';
+            }).length;
+            
+            document.getElementById('agentTotalAgreements').textContent = agentAgreements.length;
+            document.getElementById('agentTotalProperties').textContent = agentProperties;
+            document.getElementById('agentPendingAgreements').textContent = pendingAgreements;
+            document.getElementById('agentRenewalsThisMonth').textContent = renewalsThisMonth;
+            
+            // Render recent agreements
+            renderAgreementList(agentAgreements.slice(0, 5), 'agentRecentAgreements');
+        }
+
+        // Load agreements list with filters
+        function loadAgreementsList() {
+            const societyFilter = document.getElementById('filterSociety')?.value || '';
+            const statusFilter = document.getElementById('filterStatus')?.value || '';
+            const searchQuery = document.getElementById('searchAgreements')?.value.toLowerCase() || '';
+            
+            let filteredAgreements = DataModel.agreements;
+            
+            // Apply filters
+            if (societyFilter) {
+                filteredAgreements = filteredAgreements.filter(a => a.societyId == societyFilter);
+            }
+            
+            if (statusFilter) {
+                filteredAgreements = filteredAgreements.filter(a => a.status === statusFilter);
+            }
+            
+            if (searchQuery) {
+                filteredAgreements = filteredAgreements.filter(a => 
+                    a.ownerName.toLowerCase().includes(searchQuery) || 
+                    a.tenantName.toLowerCase().includes(searchQuery) ||
+                    a.fileName.toLowerCase().includes(searchQuery)
+                );
+            }
+            
+            // Sort by creation date (newest first)
+            filteredAgreements = filteredAgreements.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            
+            // Update section title based on role
+            if (currentUser.role === 'admin') {
+                agreementsTitle.textContent = 'All Agreements';
+            } else if (currentUser.role === 'chairman') {
+                agreementsTitle.textContent = 'Society Agreements';
+            } else if (currentUser.role === 'agent') {
+                agreementsTitle.textContent = 'My Agreements';
+            }
+            
+            renderAgreementList(filteredAgreements, 'agreementsList');
+            
+            // Populate society filter
+            populateSocietySelect('filterSociety');
+        }
+
+        // Load owner agreements
+        function loadOwnerAgreements() {
+            const ownerAgreements = DataModel.getAgreementsByUser(currentUser.id, currentUser.role);
+            
+            if (ownerAgreements.length > 0) {
+                document.getElementById('ownerEmptyState').classList.add('hidden');
+                renderAgreementList(ownerAgreements, 'ownerAgreementsList');
+            } else {
+                document.getElementById('ownerEmptyState').classList.remove('hidden');
+                document.getElementById('ownerAgreementsList').innerHTML = '';
+            }
+        }
+
+        // Render agreement list
+        function renderAgreementList(agreements, containerId) {
+            const container = document.getElementById(containerId);
+            
+            if (agreements.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-file-contract"></i>
+                        <h3>No Agreements Found</h3>
+                        <p>There are no agreements matching your criteria</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            agreements.forEach(agreement => {
+                const society = DataModel.getSocietyById(agreement.societyId);
+                const uploadedBy = DataModel.getUserById(agreement.uploadedBy);
+                const statusClass = `status-${agreement.status}`;
+                
+                const agreementItem = document.createElement('div');
+                agreementItem.className = 'file-item';
+                
+                agreementItem.innerHTML = `
+                    <div class="file-info">
+                        <i class="fas fa-file-pdf file-icon"></i>
+                        <div class="file-details">
+                            <div class="file-name">${society ? society.name : 'Unknown Society'} - ${agreement.ownerName} & ${agreement.tenantName}</div>
+                            <div class="file-meta">
+                                Valid: ${agreement.startDate} to ${agreement.endDate} • 
+                                Uploaded by: ${uploadedBy ? uploadedBy.name : 'Unknown'} • 
+                                <span class="status-badge ${statusClass}">${agreement.status.charAt(0).toUpperCase() + agreement.status.slice(1)}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="file-actions">
+                        <button class="btn btn-primary view-agreement" data-id="${agreement.id}">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        <button class="btn btn-secondary download-agreement" data-id="${agreement.id}">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                        ${currentUser.role === 'admin' || currentUser.role === 'agent' ? `
+                        <button class="btn btn-warning edit-agreement" data-id="${agreement.id}">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        ` : ''}
+                    </div>
+                `;
+                
+                container.appendChild(agreementItem);
+            });
+            
+            // Add event listeners to view buttons
+            document.querySelectorAll('.view-agreement').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const agreementId = parseInt(e.target.closest('.view-agreement').getAttribute('data-id'));
+                    viewAgreementDetails(agreementId);
+                });
+            });
+            
+            // Add event listeners to download buttons
+            document.querySelectorAll('.download-agreement').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const agreementId = parseInt(e.target.closest('.download-agreement').getAttribute('data-id'));
+                    downloadAgreement(agreementId);
+                });
+            });
+        }
+
+        // View agreement details
+        function viewAgreementDetails(agreementId) {
+            const agreement = DataModel.agreements.find(a => a.id === agreementId);
+            if (!agreement) return;
+            
+            const society = DataModel.getSocietyById(agreement.societyId);
+            const uploadedBy = DataModel.getUserById(agreement.uploadedBy);
+            
+            agreementDetailsContent.innerHTML = `
+                <div class="detail-row">
+                    <div class="detail-item">
+                        <div class="detail-label">Society</div>
+                        <div class="detail-value">${society ? society.name : 'Unknown'}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Unit</div>
+                        <div class="detail-value">${agreement.unit || 'Not specified'}</div>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-item">
+                        <div class="detail-label">Owner Name</div>
+                        <div class="detail-value">${agreement.ownerName}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Owner Contact</div>
+                        <div class="detail-value">${agreement.ownerContact || 'Not provided'}</div>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-item">
+                        <div class="detail-label">Tenant Name</div>
+                        <div class="detail-value">${agreement.tenantName}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Tenant Contact</div>
+                        <div class="detail-value">${agreement.tenantContact || 'Not provided'}</div>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-item">
+                        <div class="detail-label">Agreement Period</div>
+                        <div class="detail-value">${agreement.startDate} to ${agreement.endDate}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Status</div>
+                        <div class="detail-value"><span class="status-badge status-${agreement.status}">${agreement.status.charAt(0).toUpperCase() + agreement.status.slice(1)}</span></div>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-item">
+                        <div class="detail-label">Monthly Rent</div>
+                        <div class="detail-value">₹${agreement.monthlyRent ? agreement.monthlyRent.toLocaleString() : 'Not specified'}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Security Deposit</div>
+                        <div class="detail-value">₹${agreement.securityDeposit ? agreement.securityDeposit.toLocaleString() : 'Not specified'}</div>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">File Name</div>
+                    <div class="detail-value">${agreement.fileName}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Uploaded By</div>
+                    <div class="detail-value">${uploadedBy ? uploadedBy.name : 'Unknown'}</div>
+                </div>
+                ${agreement.notes ? `
+                <div class="detail-item">
+                    <div class="detail-label">Additional Notes</div>
+                    <div class="detail-value">${agreement.notes}</div>
+                </div>
+                ` : ''}
+            `;
+            
+            agreementDetailsModal.style.display = 'flex';
+        }
+
+        // Download agreement (simulated)
+        function downloadAgreement(agreementId) {
+            const agreement = DataModel.agreements.find(a => a.id === agreementId);
+            if (agreement) {
+                showSuccess(`Downloading ${agreement.fileName}...`);
+                // In a real app, this would trigger an actual file download
+            }
+        }
+
+        // Handle agreement submission
+        function handleAgreementSubmit() {
+            const societySelect = document.getElementById('societySelect');
+            const unitInput = document.getElementById('unitInput');
+            const ownerName = document.getElementById('ownerName');
+            const ownerContact = document.getElementById('ownerContact');
+            const tenantName = document.getElementById('tenantName');
+            const tenantContact = document.getElementById('tenantContact');
+            const startDate = document.getElementById('startDate');
+            const endDate = document.getElementById('endDate');
+            const monthlyRent = document.getElementById('monthlyRent');
+            const securityDeposit = document.getElementById('securityDeposit');
+            const agreementNotes = document.getElementById('agreementNotes');
+            
+            // Basic validation
+            if (!societySelect.value) {
+                showError("Please select a society");
+                return;
+            }
+            
+            if (!unitInput.value) {
+                showError("Please enter building/unit details");
+                return;
+            }
+            
+            if (!ownerName.value || !tenantName.value) {
+                showError("Please enter both owner and tenant names");
+                return;
+            }
+            
+            if (!startDate.value || !endDate.value) {
+                showError("Please select both start and end dates");
+                return;
+            }
+            
+            // Create agreement object
+            const agreementData = {
+                societyId: parseInt(societySelect.value),
+                unit: unitInput.value,
+                ownerName: ownerName.value,
+                ownerContact: ownerContact.value,
+                tenantName: tenantName.value,
+                tenantContact: tenantContact.value,
+                startDate: startDate.value,
+                endDate: endDate.value,
+                monthlyRent: monthlyRent.value ? parseInt(monthlyRent.value) : null,
+                securityDeposit: securityDeposit.value ? parseInt(securityDeposit.value) : null,
+                uploadedBy: currentUser.id,
+                fileName: selectedFileData ? selectedFileData.name : `agreement_${Date.now()}.pdf`,
+                fileSize: selectedFileData ? `${(selectedFileData.size / 1024 / 1024).toFixed(1)} MB` : '0 MB',
+                notes: agreementNotes.value
+            };
+            
+            // Add agreement to data model
+            DataModel.addAgreement(agreementData);
+            
+            showSuccess(`Agreement for ${ownerName.value} and ${tenantName.value} has been successfully uploaded!`);
+            
+            // Reset form
+            resetAgreementForm();
+            
+            // Navigate to agreements section to see the new agreement
+            setTimeout(() => {
+                const agreementsNav = document.querySelector(`.${currentUser.role}-only[data-section="agreements"]`);
+                if (agreementsNav) {
+                    agreementsNav.click();
+                }
+            }, 1500);
+        }
+
+        // Reset agreement form
+        function resetAgreementForm() {
+            document.getElementById('societySelect').value = '';
+            document.getElementById('unitInput').value = '';
+            document.getElementById('ownerName').value = '';
+            document.getElementById('ownerContact').value = '';
+            document.getElementById('tenantName').value = '';
+            document.getElementById('tenantContact').value = '';
+            document.getElementById('startDate').value = '';
+            document.getElementById('endDate').value = '';
+            document.getElementById('monthlyRent').value = '';
+            document.getElementById('securityDeposit').value = '';
+            document.getElementById('agreementNotes').value = '';
+            selectedFileData = null;
+            fileInput.value = '';
+            selectedFile.style.display = 'none';
+        }
+
+        // Handle file selection
+        function handleFileSelect(file) {
+            if (file) {
+                // Check file size (max 10MB)
+                if (file.size > 10 * 1024 * 1024) {
+                    showError("File size exceeds 10MB limit");
+                    return;
+                }
+                
+                // Check file type
+                const validTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+                if (!validTypes.includes(file.type)) {
+                    showError("Invalid file type. Please upload PDF or Word documents");
+                    return;
+                }
+                
+                selectedFileData = file;
+                fileName.textContent = file.name;
+                selectedFile.style.display = 'block';
+            }
+        }
+
+        // Render user list
+        function renderUserList() {
+            const container = userListContainer;
+            let users = DataModel.users;
+            
+            // Apply search filter
+            const searchQuery = document.getElementById('searchUsers')?.value.toLowerCase() || '';
+            if (searchQuery) {
+                users = users.filter(user => 
+                    user.name.toLowerCase().includes(searchQuery) || 
+                    user.mobile.includes(searchQuery) ||
+                    user.role.toLowerCase().includes(searchQuery)
+                );
+            }
+            
+            if (users.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-users"></i>
+                        <h3>No Users Found</h3>
+                        <p>Add your first user to get started</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            users.forEach(user => {
+                const userItem = document.createElement('div');
+                userItem.className = 'user-item';
+                
+                const statusClass = user.status === 'active' ? 'status-active' : 'status-pending';
+                
+                userItem.innerHTML = `
+                    <div class="user-info-item">
+                        <i class="fas fa-user-circle" style="font-size: 24px; color: var(--primary);"></i>
+                        <div class="user-details">
+                            <div class="user-name">${user.name} (${user.role.charAt(0).toUpperCase() + user.role.slice(1)})</div>
+                            <div class="user-meta">
+                                Mobile: ${user.mobile} • 
+                                Society: ${user.society || 'N/A'} • 
+                                Status: <span class="status-badge ${statusClass}">${user.status}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="user-actions">
+                        <button class="btn btn-primary" onclick="editUser(${user.id})">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="btn btn-${user.status === 'active' ? 'danger' : 'success'}" onclick="toggleUserStatus(${user.id})">
+                            <i class="fas fa-${user.status === 'active' ? 'ban' : 'check'}"></i> ${user.status === 'active' ? 'Deactivate' : 'Activate'}
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(userItem);
+            });
+        }
+
+        // Global variables for editing
+        let currentEditingUserId = null;
+        let currentEditingSocietyId = null;
+
+        // Handle save user
+        function handleSaveUser() {
+            const name = document.getElementById('newUserName').value;
+            const mobile = document.getElementById('newUserMobile').value;
+            const email = document.getElementById('newUserEmail').value;
+            const role = document.getElementById('newUserRole').value;
+            const society = document.getElementById('newUserSociety').value;
+            const password = document.getElementById('newUserPassword').value;
+            
+            if (!name || !mobile || !role || !password) {
+                showError("Please fill all required fields");
+                return;
+            }
+            
+            // Check if mobile already exists
+            if (DataModel.users.some(user => user.mobile === mobile && user.id !== currentEditingUserId)) {
+                showError("Mobile number already registered");
+                return;
+            }
+            
+            const userData = {
+                name,
+                mobile,
+                email,
+                role,
+                society,
+                password
+            };
+            
+            let savedUser;
+            if (currentEditingUserId) {
+                // Update existing user
+                savedUser = DataModel.updateUser(currentEditingUserId, userData);
+                showSuccess(`User ${name} has been updated!`);
+            } else {
+                // Add new user
+                savedUser = DataModel.addUser(userData);
+                showSuccess(`User ${name} has been successfully added as ${role}!`);
+            }
+            
+            // Reset form and close modal
+            document.getElementById('newUserName').value = '';
+            document.getElementById('newUserMobile').value = '';
+            document.getElementById('newUserEmail').value = '';
+            document.getElementById('newUserRole').value = '';
+            document.getElementById('newUserSociety').value = '';
+            document.getElementById('newUserPassword').value = '';
+            addUserModal.style.display = 'none';
+            currentEditingUserId = null;
+            
+            // Refresh user list
+            renderUserList();
+        }
+
+        // Render society list
+        function renderSocietyList() {
+            const container = societyListContainer;
+            let societies = DataModel.societies;
+            
+            // Apply search filter
+            const searchQuery = document.getElementById('searchSocieties')?.value.toLowerCase() || '';
+            if (searchQuery) {
+                societies = societies.filter(society => 
+                    society.name.toLowerCase().includes(searchQuery) || 
+                    society.address.toLowerCase().includes(searchQuery)
+                );
+            }
+            
+            if (societies.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-building"></i>
+                        <h3>No Societies Found</h3>
+                        <p>Add your first society to get started</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            societies.forEach(society => {
+                const chairman = society.chairmanId ? DataModel.getUserById(society.chairmanId) : null;
+                const societyAgreements = DataModel.agreements.filter(a => a.societyId === society.id).length;
+                
+                const societyItem = document.createElement('div');
+                societyItem.className = 'society-item';
+                
+                societyItem.innerHTML = `
+                    <div class="society-info">
+                        <i class="fas fa-building" style="font-size: 24px; color: var(--primary);"></i>
+                        <div class="society-details">
+                            <div class="society-name">${society.name}</div>
+                            <div class="society-meta">
+                                Address: ${society.address} • 
+                                Units: ${society.totalUnits} • 
+                                Chairman: ${chairman ? chairman.name : 'Not assigned'} • 
+                                Agreements: ${societyAgreements}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="society-actions">
+                        <button class="btn btn-primary" onclick="editSociety(${society.id})">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteSociety(${society.id})">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(societyItem);
+            });
+        }
+
+        // Handle save society
+        function handleSaveSociety() {
+            const name = document.getElementById('newSocietyName').value;
+            const address = document.getElementById('newSocietyAddress').value;
+            const units = document.getElementById('newSocietyUnits').value;
+            const chairmanId = document.getElementById('newSocietyChairman').value;
+            
+            if (!name || !address) {
+                showError("Please fill all required fields");
+                return;
+            }
+            
+            const societyData = {
+                name,
+                address,
+                totalUnits: units ? parseInt(units) : 0,
+                chairmanId: chairmanId ? parseInt(chairmanId) : null
+            };
+            
+            let savedSociety;
+            if (currentEditingSocietyId) {
+                // Update existing society
+                savedSociety = DataModel.societies.find(s => s.id === currentEditingSocietyId);
+                if (savedSociety) {
+                    Object.assign(savedSociety, societyData);
+                    DataModel.saveAll();
+                }
+                showSuccess(`Society ${name} has been updated!`);
+            } else {
+                // Add new society
+                savedSociety = DataModel.addSociety(societyData);
+                showSuccess(`Society ${name} has been successfully added!`);
+            }
+            
+            // Reset form and close modal
+            document.getElementById('newSocietyName').value = '';
+            document.getElementById('newSocietyAddress').value = '';
+            document.getElementById('newSocietyUnits').value = '';
+            document.getElementById('newSocietyChairman').value = '';
+            addSocietyModal.style.display = 'none';
+            currentEditingSocietyId = null;
+            
+            // Refresh society list
+            renderSocietyList();
+        }
+
+        // Render property list
+        function renderPropertyList() {
+            const container = propertyListContainer;
+            let properties = DataModel.properties;
+            
+            // For agents, only show their assigned properties
+            if (currentUser.role === 'agent') {
+                properties = properties.filter(p => p.agentId === currentUser.id);
+            }
+            
+            if (properties.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-home"></i>
+                        <h3>No Properties Found</h3>
+                        <p>${currentUser.role === 'agent' ? 'You are not assigned to any properties yet' : 'No properties available'}</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            properties.forEach(property => {
+                const society = DataModel.getSocietyById(property.societyId);
+                const owner = property.ownerId ? DataModel.getUserById(property.ownerId) : null;
+                const agent = property.agentId ? DataModel.getUserById(property.agentId) : null;
+                const propertyAgreements = DataModel.agreements.filter(a => a.propertyId === property.id);
+                const activeAgreement = propertyAgreements.find(a => a.status === 'active');
+                
+                const propertyItem = document.createElement('div');
+                propertyItem.className = 'property-item';
+                
+                propertyItem.innerHTML = `
+                    <div class="property-info">
+                        <i class="fas fa-home" style="font-size: 24px; color: var(--primary);"></i>
+                        <div class="property-details">
+                            <div class="property-name">${society ? society.name : 'Unknown Society'} - ${property.unit}</div>
+                            <div class="property-meta">
+                                Owner: ${owner ? owner.name : 'Not assigned'} • 
+                                Agent: ${agent ? agent.name : 'Not assigned'} • 
+                                Status: <span class="status-badge status-${property.status}">${property.status.charAt(0).toUpperCase() + property.status.slice(1)}</span>
+                                ${activeAgreement ? `• Agreement: ${activeAgreement.tenantName}` : ''}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="property-actions">
+                        <button class="btn btn-primary" onclick="viewPropertyDetails(${property.id})">
+                            <i class="fas fa-eye"></i> Details
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(propertyItem);
+            });
+        }
+
+        // Render notifications
+        function renderNotifications() {
+            const container = document.getElementById('notificationsList');
+            const notifications = DataModel.notifications;
+            
+            if (notifications.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-bell"></i>
+                        <h3>No Notifications</h3>
+                        <p>You're all caught up!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            notifications.forEach(notification => {
+                const notificationItem = document.createElement('div');
+                notificationItem.className = 'file-item';
+                
+                const iconClass = notification.type === 'warning' ? 'fa-exclamation-triangle' : 
+                                 notification.type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle';
+                const iconColor = notification.type === 'warning' ? 'var(--warning)' : 
+                                 notification.type === 'error' ? 'var(--danger)' : 'var(--primary)';
+                
+                notificationItem.innerHTML = `
+                    <div class="file-info">
+                        <i class="fas ${iconClass}" style="font-size: 24px; color: ${iconColor};"></i>
+                        <div class="file-details">
+                            <div class="file-name">${notification.title}</div>
+                            <div class="file-meta">${notification.message} • ${new Date(notification.timestamp).toLocaleDateString()}</div>
+                        </div>
+                    </div>
+                    <div class="file-actions">
+                        <button class="btn btn-primary mark-read" data-id="${notification.id}">
+                            <i class="fas fa-check"></i> ${notification.read ? 'Read' : 'Mark Read'}
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(notificationItem);
+            });
+            
+            // Add event listeners to mark as read buttons
+            document.querySelectorAll('.mark-read').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const notificationId = parseInt(e.target.closest('.mark-read').getAttribute('data-id'));
+                    DataModel.markNotificationAsRead(notificationId);
+                    renderNotifications();
+                    showSuccess('Notification marked as read');
+                });
+            });
+        }
+
+        // Populate society select
+        function populateSocietySelect(selectId) {
+            const select = document.getElementById(selectId);
+            select.innerHTML = '<option value="">Select Society</option>';
+            
+            DataModel.societies.forEach(society => {
+                const option = document.createElement('option');
+                option.value = society.id;
+                option.textContent = society.name;
+                select.appendChild(option);
+            });
+        }
+
+        // Populate chairman select
+        function populateChairmanSelect(selectId) {
+            const select = document.getElementById(selectId);
+            select.innerHTML = '<option value="">Select Chairman</option>';
+            
+            const chairmen = DataModel.users.filter(user => user.role === 'chairman' && user.status === 'active');
+            chairmen.forEach(chairman => {
+                const option = document.createElement('option');
+                option.value = chairman.id;
+                option.textContent = chairman.name;
+                select.appendChild(option);
+            });
+        }
+
+        // Handle login
+        function handleLogin() {
+            const mobile = document.getElementById('loginMobile').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!mobile || !password) {
+                showError("Please enter mobile number and password");
+                return;
+            }
+            
+            // Check if user exists
+            const user = DataModel.users.find(u => u.mobile === mobile && u.password === password);
+            
+            if (user) {
+                if (user.status !== 'active') {
+                    showError("Your account is pending approval. Please contact admin.");
+                    return;
+                }
+                
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                handleSuccessfulLogin(user);
+            } else {
+                showError("Invalid mobile number or password");
+            }
+        }
+
+        // Handle successful login
+        function handleSuccessfulLogin(user) {
+            // Show notification
+            notification.querySelector('span').textContent = `Login successful! Welcome ${user.name}`;
+            notification.classList.add('success');
+            notification.classList.add('show');
+            
+            // Update UI with user info
+            userName.textContent = user.name;
+            currentRole.textContent = user.role.charAt(0).toUpperCase() + user.role.slice(1);
+            
+            // Enable features based on role
+            document.body.className = `role-${user.role}`;
+            
+            // Populate society select in upload form
+            populateSocietySelect('societySelect');
+            
+            // Simulate login process
+            setTimeout(() => {
+                authContainer.classList.add('hidden');
+                mainApp.classList.remove('hidden');
+                notification.classList.remove('show');
+                
+                // Load initial dashboard
+                loadSectionData('dashboardSection');
+            }, 1000);
+        }
+
+        // Handle registration
+        function handleRegister() {
+            const name = document.getElementById('regName').value;
+            const mobile = document.getElementById('regMobile').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            const activeRoleBadge = document.querySelector('.role-badge.active');
+            
+            if (!activeRoleBadge) {
+                showError("Please select a role");
+                return;
+            }
+            
+            const role = activeRoleBadge.getAttribute('data-role');
+            
+            if (!name || !mobile || !password || !confirmPassword) {
+                showError("Please fill all required fields");
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showError("Passwords do not match");
+                return;
+            }
+            
+            // Check if mobile already registered
+            if (DataModel.users.some(user => user.mobile === mobile)) {
+                showError("Mobile number already registered");
+                return;
+            }
+            
+            const userData = {
+                name,
+                mobile,
+                email,
+                role,
+                password,
+                society: ''
+            };
+            
+            // Add new user
+            DataModel.addUser(userData);
+            
+            if (role === 'owner') {
+                showSuccess(`Registration successful! You can now login.`);
+            } else {
+                showSuccess(`Registration request submitted for ${name} as ${role}. Waiting for admin approval.`);
+            }
+            
+            // Switch to login tab after registration
+            setTimeout(() => {
+                loginTab.click();
+                document.getElementById('regName').value = '';
+                document.getElementById('regMobile').value = '';
+                document.getElementById('regEmail').value = '';
+                document.getElementById('regPassword').value = '';
+                document.getElementById('regConfirmPassword').value = '';
+                roleBadges.forEach(b => b.classList.remove('active'));
+            }, 2000);
+        }
+
+        // Handle logout
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            
+            mainApp.classList.add('hidden');
+            authContainer.classList.remove('hidden');
+            
+            // Clear form fields
+            document.getElementById('loginMobile').value = '';
+            document.getElementById('loginPassword').value = '';
+            
+            // Reset role badges
+            roleBadges.forEach(b => b.classList.remove('active'));
+            
+            document.body.className = '';
+        }
+
+        // Show error notification
+        function showError(message) {
+            notification.querySelector('i').className = 'fas fa-exclamation-circle';
+            notification.querySelector('span').textContent = message;
+            notification.className = 'notification error show';
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Show success notification
+        function showSuccess(message) {
+            notification.querySelector('i').className = 'fas fa-check-circle';
+            notification.querySelector('span').textContent = message;
+            notification.className = 'notification success show';
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Global functions for user management
+        window.editUser = function(userId) {
+            const user = DataModel.getUserById(userId);
+            if (user) {
+                document.getElementById('newUserName').value = user.name;
+                document.getElementById('newUserMobile').value = user.mobile;
+                document.getElementById('newUserEmail').value = user.email || '';
+                document.getElementById('newUserRole').value = user.role;
+                document.getElementById('newUserSociety').value = user.society || '';
+                document.getElementById('newUserPassword').value = user.password;
+                
+                currentEditingUserId = userId;
+                populateSocietySelect('newUserSociety');
+                addUserModal.style.display = 'flex';
+            }
+        };
+
+        window.toggleUserStatus = function(userId) {
+            const user = DataModel.getUserById(userId);
+            if (user) {
+                user.status = user.status === 'active' ? 'inactive' : 'active';
+                DataModel.saveAll();
+                renderUserList();
+                showSuccess(`User ${user.name} has been ${user.status === 'active' ? 'activated' : 'deactivated'}`);
+            }
+        };
+
+        // Global functions for society management
+        window.editSociety = function(societyId) {
+            const society = DataModel.getSocietyById(societyId);
+            if (society) {
+                document.getElementById('newSocietyName').value = society.name;
+                document.getElementById('newSocietyAddress').value = society.address;
+                document.getElementById('newSocietyUnits').value = society.totalUnits || '';
+                document.getElementById('newSocietyChairman').value = society.chairmanId || '';
+                
+                currentEditingSocietyId = societyId;
+                populateChairmanSelect('newSocietyChairman');
+                addSocietyModal.style.display = 'flex';
+            }
+        };
+
+        window.deleteSociety = function(societyId) {
+            if (confirm("Are you sure you want to delete this society? This action cannot be undone.")) {
+                DataModel.societies = DataModel.societies.filter(s => s.id !== societyId);
+                DataModel.saveAll();
+                renderSocietyList();
+                showSuccess("Society has been deleted");
+            }
+        };
+
+        // Global function for property details
+        window.viewPropertyDetails = function(propertyId) {
+            const property = DataModel.properties.find(p => p.id === propertyId);
+            if (property) {
+                const society = DataModel.getSocietyById(property.societyId);
+                const owner = property.ownerId ? DataModel.getUserById(property.ownerId) : null;
+                const agent = property.agentId ? DataModel.getUserById(property.agentId) : null;
+                const propertyAgreements = DataModel.agreements.filter(a => a.propertyId === property.id);
+                
+                agreementDetailsContent.innerHTML = `
+                    <h4>Property Details</h4>
+                    <div class="detail-item">
+                        <div class="detail-label">Society</div>
+                        <div class="detail-value">${society ? society.name : 'Unknown'}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Unit</div>
+                        <div class="detail-value">${property.unit}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Status</div>
+                        <div class="detail-value"><span class="status-badge status-${property.status}">${property.status.charAt(0).toUpperCase() + property.status.slice(1)}</span></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Owner</div>
+                        <div class="detail-value">${owner ? owner.name : 'Not assigned'}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Agent</div>
+                        <div class="detail-value">${agent ? agent.name : 'Not assigned'}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Total Agreements</div>
+                        <div class="detail-value">${propertyAgreements.length}</div>
+                    </div>
+                    ${propertyAgreements.length > 0 ? `
+                    <h4 style="margin-top: 20px;">Agreement History</h4>
+                    ${propertyAgreements.map(agreement => `
+                        <div class="detail-item" style="border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 10px;">
+                            <div class="detail-label">${agreement.tenantName} (${agreement.startDate} to ${agreement.endDate})</div>
+                            <div class="detail-value"><span class="status-badge status-${agreement.status}">${agreement.status.charAt(0).toUpperCase() + agreement.status.slice(1)}</span></div>
+                        </div>
+                    `).join('')}
+                    ` : ''}
+                `;
+                
+                agreementDetailsModal.style.display = 'flex';
+            }
+        };
+
+        // Demo: Allow changing role via console for testing
+        window.changeUserRole = function(role) {
+            if (currentUser) {
+                currentUser.role = role;
+                currentRole.textContent = role.charAt(0).toUpperCase() + role.slice(1);
+                document.body.className = `role-${role}`;
+                showSuccess(`Role changed to ${role}`);
+                
+                // Reload dashboard
+                loadSectionData('dashboardSection');
+            }
+        };
+
+        // Initialize the application when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
